@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>San Martín Redesign</title>
+<meta content="Propuesta conceptual de rediseño de la home del Municipio de San Martín." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --tinta:#0E1B33;
+  --tinta-2:#516074;   /* texto secundario, 6.3:1 sobre blanco */
+  --cielo:#0A8FD6;     /* marca */
+  --cielo-texto:#0667A8;
+  --papel:#FFFFFF;
+  --niebla:#F3F6F9;
+  --linea:#E1E7EE;
+  --naranja:#F07F1A;
+  --f:"Hanken Grotesk",system-ui,sans-serif;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 18px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.02}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:8px;z-index:99}
+.skip:focus{top:12px}
+.enlace{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.enlace:hover{color:var(--cielo-texto)}
+
+/* aviso */
+.aviso{background:var(--niebla);color:var(--tinta-2);font-size:.85rem;text-align:center;padding:7px 16px}
+.aviso a{color:var(--tinta);font-weight:600}
+
+/* header */
+header{background:var(--papel);position:sticky;top:0;z-index:40;transition:box-shadow .2s}
+header.con-sombra{box-shadow:0 1px 0 var(--linea)}
+header .wrap{display:flex;align-items:center;gap:48px;height:84px}
+.logo{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1;color:var(--tinta)}
+.logo svg{width:60px;height:16px;margin-left:5px;color:var(--cielo)}
+.logo span{font-weight:800;font-size:1.4rem;letter-spacing:-.04em;white-space:nowrap;margin-top:-1px}
+nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:1rem;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--tinta)}
+.h-der{margin-left:auto;display:flex;align-items:center;gap:28px}
+.h-der .tel{text-decoration:none;font-weight:600;font-size:.98rem;color:var(--tinta-2)}
+.h-der .tel b{color:var(--tinta)}
+.ingresar{background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;padding:12px 22px;border-radius:999px;white-space:nowrap}
+.ingresar:hover{background:#1C2E4F}
+.menu{display:none;background:none;border:0;width:44px;height:44px;margin-right:-10px;cursor:pointer;color:var(--tinta)}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(10,20,40,.82) 0%,rgba(10,20,40,.55) 42%,rgba(10,20,40,0) 75%),
+  linear-gradient(0deg,rgba(10,20,40,.55) 0%,rgba(10,20,40,0) 45%)}
+.hero .wrap{width:100%;padding-bottom:180px;padding-top:120px}
+.hero h1{font-size:clamp(3rem,6.6vw,5.8rem);max-width:13ch;letter-spacing:-.05em;line-height:.95}
+.hero-sub{font-size:1.25rem;max-width:36ch;margin-top:22px;color:rgba(255,255,255,.88)}
+.buscar{margin-top:40px;max-width:640px;position:relative}
+.campo{display:flex;background:#fff;border-radius:16px;padding:8px;box-shadow:0 30px 60px -25px rgba(0,0,0,.55)}
+.campo:focus-within{outline:3px solid var(--naranja);outline-offset:3px}
+.campo label{display:flex;align-items:center;flex:1;min-width:0;padding-left:16px;gap:12px;color:var(--tinta-2)}
+.campo svg{width:22px;height:22px;flex:none}
+.campo input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 1.15rem var(--f);color:var(--tinta);padding:16px 4px}
+.campo input::placeholder{color:#7A8698}
+.campo button{border:0;background:var(--cielo);color:#06182E;font:700 1.05rem var(--f);padding:0 28px;border-radius:10px;cursor:pointer}
+.campo button:hover{background:#2BA1E2}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 10px);background:#fff;color:var(--tinta);border-radius:16px;padding:8px;list-style:none;margin:0;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);display:none;z-index:5}
+.sug.abierto{display:block}
+.sug a{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;border-radius:10px;text-decoration:none}
+.sug a:hover,.sug a:focus{background:var(--niebla)}
+.sug small{color:var(--tinta-2)}
+.populares{margin-top:22px;font-size:1rem;color:rgba(255,255,255,.8)}
+.populares a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px;margin-left:14px}
+.populares a:hover{text-decoration-color:#fff}
+.arco{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:120px;display:block}
+
+/* trámites */
+.tramites{padding:56px 0 120px}
+.tramites .wrap{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+.intro{position:sticky;top:124px}
+.intro h2,.sec-titulo{font-size:clamp(2.2rem,4vw,3.4rem)}
+.intro p{color:var(--tinta-2);margin:20px 0 28px;max-width:34ch;font-size:1.1rem}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.lista a{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--linea);text-decoration:none}
+.lista h3{font-size:1.55rem;font-weight:700;letter-spacing:-.025em}
+.lista p{color:var(--tinta-2);margin-top:6px}
+.lista .fl{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--niebla);transition:background .2s,transform .2s}
+.lista .fl svg{width:20px;height:20px}
+.lista a:hover .fl{background:var(--tinta);color:#fff;transform:translateX(4px)}
+.lista a:hover h3{color:var(--cielo-texto)}
+
+/* para vos */
+.vos{background:var(--tinta);color:#fff;position:relative;padding:40px 0 130px}
+.vos .arco-sup{position:absolute;left:0;right:0;top:-119px;width:100%;height:120px;display:block}
+.vos .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.vos .cab p{color:rgba(255,255,255,.72);max-width:38ch;font-size:1.1rem}
+.vos-grid{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:start}
+.publicos{list-style:none;margin:0;padding:0}
+.publicos button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:18px;width:100%;cursor:pointer;padding:10px 0;font-weight:700;font-size:clamp(1.7rem,3.3vw,2.75rem);letter-spacing:-.035em;line-height:1.1;color:rgba(255,255,255,.38);transition:color .25s}
+.publicos button:hover{color:rgba(255,255,255,.75)}
+.publicos button[aria-selected="true"]{color:#fff}
+.publicos .ast{width:.6em;height:.6em;flex:none;color:var(--naranja);opacity:0;transform:rotate(-60deg) scale(.5);transition:opacity .25s,transform .35s}
+.publicos button[aria-selected="true"] .ast{opacity:1;transform:none}
+.publicos button:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
+.ficha img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 20px 20px}
+.ficha p{color:rgba(255,255,255,.8);margin:26px 0 20px;font-size:1.08rem}
+.ficha .dato{font-size:.98rem;color:rgba(255,255,255,.66);margin:-8px 0 22px}
+.ficha .dato a{color:#fff}
+.ficha .enlace{color:#fff}
+.todos{margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.72)}
+.todos a{color:#fff}
+
+/* noticias */
+.noticias{padding:120px 0}
+.cab-fila{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.not-grid{display:grid;grid-template-columns:7fr 5fr;gap:56px}
+.destacada a{text-decoration:none}
+.destacada img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
+.cat{display:block;font-size:.9rem;font-weight:700;color:var(--cielo-texto);margin:22px 0 8px}
+.destacada h3{font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;line-height:1.1}
+.destacada a:hover h3,.notas a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.notas{list-style:none;margin:0;padding:0}
+.notas li+li{border-top:1px solid var(--linea)}
+.notas a{display:block;padding:26px 0;text-decoration:none}
+.notas li:first-child a{padding-top:0}
+.notas .cat{margin-top:0}
+.notas h3{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+
+/* campaña */
+.campana{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--cielo)}
+.campana img{width:100%;height:100%;object-fit:cover}
+.camp-txt{padding:80px clamp(32px,6vw,96px);display:flex;flex-direction:column;justify-content:center;color:#06182E}
+.camp-txt h2{font-size:clamp(2.6rem,4.4vw,4.4rem);letter-spacing:-.05em;line-height:.95}
+.camp-txt h2 span{display:block;font-weight:400}
+.camp-txt h2 .l1{font-weight:800;white-space:nowrap}
+.camp-txt h2 svg{width:.55em;height:.55em;color:var(--naranja);vertical-align:.55em;margin-left:.04em}
+.camp-txt p{font-size:1.15rem;max-width:36ch;margin:28px 0 32px}
+.camp-txt .enlace{align-self:flex-start;font-size:1.05rem}
+
+/* ayuda */
+.ayuda{padding:120px 0 110px}
+.ayuda .wrap{display:grid;grid-template-columns:5fr 7fr;gap:80px}
+.ayuda .intro{position:static}
+.canales{display:grid;grid-template-columns:1fr 1fr;gap:44px 48px}
+.canal{text-decoration:none;display:block}
+.canal svg{width:26px;height:26px;color:var(--cielo-texto);margin-bottom:14px}
+.canal h3{font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.canal p{color:var(--tinta-2);margin-top:4px}
+.canal:hover h3{color:var(--cielo-texto)}
+.boletin{grid-column:2;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;padding-top:40px;border-top:1px solid var(--linea)}
+.boletin label{flex-basis:100%;font-weight:700;font-size:1.1rem}
+.boletin small{flex-basis:100%;color:var(--tinta-2);font-size:.95rem}
+.boletin input{flex:1;min-width:220px;border:1.5px solid #8894A6;border-radius:12px;padding:15px 16px;font:500 1.05rem var(--f);color:var(--tinta)}
+.boletin button{border:0;background:var(--tinta);color:#fff;font:700 1rem var(--f);padding:0 24px;border-radius:12px;cursor:pointer;min-height:54px}
+
+/* emergencias + pie */
+footer{background:var(--tinta);color:rgba(255,255,255,.72);font-size:.96rem}
+.emerg{border-bottom:1px solid rgba(255,255,255,.12)}
+.emerg .wrap{display:flex;align-items:center;gap:40px;padding-top:44px;padding-bottom:44px;flex-wrap:wrap}
+.emerg h2{font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:-.01em;margin-right:auto}
+.emerg ul{display:flex;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.emerg li+li{border-left:1px solid rgba(255,255,255,.14)}
+.emerg a{display:block;text-decoration:none;padding:0 28px}
+.emerg b{display:block;font-size:2.1rem;font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1}
+.emerg small{font-size:.88rem}
+.emerg a:hover b{color:var(--cielo)}
+.pie .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:40px}
+.pie h3{font-size:1rem;color:#fff;letter-spacing:0;margin-bottom:16px}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pie a{text-decoration:none}
+.pie a:hover{color:#fff;text-decoration:underline}
+.pie .logo{color:#fff;margin-bottom:22px}
+.legal .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;padding-bottom:32px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem}
+.legal button{background:none;border:0;color:rgba(255,255,255,.8);font:600 .88rem var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;margin-left:16px}
+.legal button[aria-pressed="true"]{color:#fff}
+
+/* un solo momento de entrada */
+@media (prefers-reduced-motion:no-preference){
+  .hero>img{animation:acerca 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1,.hero-sub,.buscar,.populares{animation:sube .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-sub{animation-delay:.1s}.buscar{animation-delay:.18s}.populares{animation-delay:.26s}
+  .ficha img{transition:opacity .3s}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@keyframes sube{from{opacity:0;transform:translateY(20px)}}
+@keyframes acerca{from{transform:scale(1.06)}}
+
+/* responsive */
+@media (max-width:1080px){
+  nav{display:none}
+  nav.abierto{display:block;position:absolute;top:84px;left:0;right:0;background:#fff;padding:8px 32px 24px;box-shadow:0 12px 24px -12px rgba(0,0,0,.2)}
+  nav.abierto ul{flex-direction:column;gap:0}
+  nav.abierto a{display:block;padding:14px 0;font-size:1.15rem;border-bottom:1px solid var(--linea)}
+  .menu{display:grid;place-items:center}
+  .h-der .tel{display:none}
+  .tramites .wrap,.vos-grid,.not-grid,.ayuda .wrap{grid-template-columns:1fr;gap:48px}
+  .intro{position:static}
+  .campana{grid-template-columns:1fr}
+  .campana img{aspect-ratio:16/10;height:auto}
+  .boletin{grid-column:1}
+  .pie .wrap{grid-template-columns:1fr 1fr}
+  .ficha{max-width:520px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  header .wrap{height:72px;gap:16px}
+  nav.abierto{top:72px;padding:8px 20px 24px}
+  .ingresar{padding:10px 16px;font-size:.92rem}
+  .hero{min-height:auto}
+  .hero .wrap{padding-top:96px;padding-bottom:110px}
+  .hero::before{background:linear-gradient(0deg,rgba(10,20,40,.88) 0%,rgba(10,20,40,.6) 60%,rgba(10,20,40,.35) 100%)}
+  .campo{padding:6px}
+  .campo label{padding-left:10px}
+  .campo button{padding:0 16px}
+  .populares a{display:inline-block;margin:6px 14px 0 0}
+  .populares span{display:block}
+  .arco{height:60px}
+  .vos .arco-sup{height:60px;top:-59px}
+  .tramites{padding:32px 0 80px}
+  .lista h3{font-size:1.3rem}
+  .lista a{padding:24px 0}
+  .vos{padding:24px 0 90px}
+  .noticias,.ayuda{padding:80px 0}
+  .canales{grid-template-columns:1fr;gap:32px}
+  .camp-txt{padding:56px 20px}
+  .emerg a{padding:0 16px 0 0;margin:0 16px 12px 0}
+  .emerg li+li{border-left:0}
+  .pie .wrap{grid-template-columns:1fr}
+  .legal button{margin:8px 16px 0 0}
+}
+</style>
+<link href="https://inematds.github.io/sanmartin/proposta.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/sanmartin/en/proposta.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/sanmartin/es/proposta.html" hreflang="es" rel="alternate"/></head>
+<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../proposta.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./proposta.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../es/proposta.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<symbol fill="none" id="i-buscar" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol>
+<symbol fill="none" id="i-flecha" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+<symbol fill="currentColor" id="i-ast" viewbox="0 0 100 100"><path d="M43 4h14l-2.4 33.5 28-18.6 7 12.1L59.6 45.7 89.6 60.6l-7 12.1-28-18.6L57 88H43l2.4-33.9-28 18.6-7-12.1 30-14.9-30-14.8 7-12.1 28 18.6Z"></path></symbol>
+<symbol id="i-arco" viewbox="0 0 66 18"><path d="M2 16C14 3 44 -2 64 10c-6-1.2-11-1.4-16-1C34 10 16 13 2 16Z" fill="currentColor"></path></symbol>
+<symbol fill="none" id="i-wa" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19Z"></path><path d="M9 9.5c.5 2.2 2.3 4 4.5 4.6l1.2-1.1 1.8.8-.3 1.7c-3.7.3-7.3-3.2-7.1-7l1.6-.4.9 1.7Z"></path></symbol>
+<symbol fill="none" id="i-tel" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M5 3.5h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.8 6.8l1.4-2.2 4.3 1.7V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"></path></symbol>
+<symbol fill="none" id="i-pin" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></symbol>
+<symbol fill="none" id="i-cal" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="15" rx="2.5" width="17" x="3.5" y="5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></symbol>
+</svg>
+<a class="skip" href="#contenido">Skip to content</a>
+<div class="aviso">Propuesta conceptual de rediseño, no es el sitio oficial. <a href="index.html">See the study</a></div>
+<header id="cab">
+<div class="wrap">
+<a aria-label="San Martín Municipality, home" class="logo" href="#"><svg aria-hidden="true"><use href="#i-arco"></use></svg><span>San Martín</span></a>
+<nav aria-label="Main" id="nav">
+<ul>
+<li><a href="#tramites">Services</a></li>
+<li><a href="#vos">Programs</a></li>
+<li><a href="#noticias">News</a></li>
+<li><a href="#">City</a></li>
+<li><a href="#">Government</a></li>
+</ul>
+</nav>
+<div class="h-der">
+<a class="tel" href="tel:147">Neighbor Services <b>147</b></a>
+<a class="ingresar" href="#">My San Martín</a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Open menu" class="menu" type="button">
+<svg fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="26"><path d="M4 8h16M4 16h16"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<main id="contenido">
+<section aria-labelledby="h1" class="hero">
+<img alt="" height="1012" src="../img/hero.jpg" width="1800"/>
+<div class="wrap">
+<h1 id="h1">What do you need to do today?</h1>
+<p class="hero-sub">Municipal services, payments, appointments, and complaints, all in one place.</p>
+<form class="buscar" onsubmit="return false" role="search">
+<div class="campo">
+<label for="q"><svg aria-hidden="true"><use href="#i-buscar"></use></svg><span class="sr-only">Search for a service or task</span>
+<input aria-controls="sug" aria-expanded="false" autocomplete="off" id="q" placeholder="What are you looking for?" type="search"/></label>
+<button type="submit">Search</button>
+</div>
+<ul aria-label="Suggestions" class="sug" id="sug" role="listbox"></ul>
+</form>
+<p class="populares"><span>Most searched</span><a href="#">Driver’s license</a><a href="#">Pay fees</a><a href="#">Digital bill</a><a href="#">Healthcare appointments</a></p>
+</div>
+<svg aria-hidden="true" class="arco" preserveaspectratio="none" viewbox="0 0 1440 120"><path d="M0 120V92C380 -8 980 -14 1440 62V120Z" fill="#fff"></path></svg>
+</section>
+<section aria-labelledby="t-tram" class="tramites" id="tramites">
+<div class="wrap">
+<div class="intro">
+<h2 id="t-tram">Commonly used services</h2>
+<p>The services residents use most. You can start all of them from your phone.</p>
+<a class="enlace" href="#">See all procedures</a>
+</div>
+<ul class="lista">
+<li><a href="#"><div><h3>Driver’s license</h3><p>Schedule an appointment to get or renew your license, or request a duplicate.</p></div><span class="fl"><svg aria-hidden="true"><use href="#i-flecha"></use></svg></span></a></li>
+<li><a href="#"><div><h3>Pay municipal fees</h3><p>Pay online with ALSMI and download your receipts.</p></div><span class="fl"><svg aria-hidden="true"><use href="#i-flecha"></use></svg></span></a></li>
+<li><a href="#"><div><h3>Enable a business or industry</h3><p>Start your business permit application or update your company information.</p></div><span class="fl"><svg aria-hidden="true"><use href="#i-flecha"></use></svg></span></a></li>
+<li><a href="#"><div><h3>Private construction</h3><p>Submit plans and track the status of your case.</p></div><span class="fl"><svg aria-hidden="true"><use href="#i-flecha"></use></svg></span></a></li>
+<li><a href="#"><div><h3>Vendor Portal</h3><p>Sign up and track your bills and bids.</p></div><span class="fl"><svg aria-hidden="true"><use href="#i-flecha"></use></svg></span></a></li>
+<li><a href="#"><div><h3>Municipal employees</h3><p>Pay stubs, licenses, and internal procedures.</p></div><span class="fl"><svg aria-hidden="true"><use href="#i-flecha"></use></svg></span></a></li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="t-vos" class="vos" id="vos">
+<svg aria-hidden="true" class="arco-sup" preserveaspectratio="none" viewbox="0 0 1440 120"><path d="M0 120V92C380 -8 980 -14 1440 62V120Z" fill="#0E1B33"></path></svg>
+<div class="wrap">
+<div class="cab">
+<h2 class="sec-titulo" id="t-vos">Programs for you</h2>
+<p>Choose your life stage or situation and see what the Municipality offers.</p>
+</div>
+<div class="vos-grid">
+<ul aria-label="Programs by audience" aria-orientation="vertical" class="publicos" role="tablist"></ul>
+<div aria-live="polite" class="ficha" id="ficha" role="tabpanel">
+<img alt="" id="f-img" src="../img/infancias.jpg"/>
+<p id="f-txt"></p>
+<p class="dato" id="f-dato"></p>
+<a class="enlace" href="#" id="f-link"></a>
+</div>
+</div>
+<p class="todos">Also: Environment, Culture, Sports, Human Rights, Education, Employment and Training, Health, Public Safety, Tourism, and Recreation. <a class="enlace" href="#">See all 18 programs</a></p>
+</div>
+</section>
+<section aria-labelledby="t-not" class="noticias" id="noticias">
+<div class="wrap">
+<div class="cab-fila">
+<h2 class="sec-titulo" id="t-not">News</h2>
+<a class="enlace" href="#">All news</a>
+</div>
+<div class="not-grid">
+<article class="destacada"><a href="#">
+<img alt="Owner of a metalworking shop working at a lathe alongside a young man" src="../img/pymes.jpg"/>
+<span class="cat">Small businesses</span>
+<h3>San Martín declares an emergency for micro, small, and medium-sized businesses</h3>
+</a></article>
+<ul class="notas">
+<li><a href="#"><span class="cat">Education</span><h3>More than 1,500 students attended San Martín’s Expo Proyectá Futuro</h3></a></li>
+<li><a href="#"><span class="cat">Culture</span><h3>Together with Tigre, San Isidro, and Vicente López, we presented the Camino de la Reconquista, 220 years after the recovery of Buenos Aires</h3></a></li>
+<li><a href="#"><span class="cat">Public works</span><h3>Comprehensive cleanup and improvement operations continue, this time in Carcova</h3></a></li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="t-camp" class="campana">
+<img alt="Municipal crew planting flowers on a cobblestone street" src="../img/obras.jpg"/>
+<div class="camp-txt">
+<h2 id="t-camp"><span class="l1">More community<svg aria-hidden="true"><use href="#i-ast"></use></svg></span><span>less trash</span></h2>
+<p>Keeping the city clean is everyone’s responsibility. Check your neighborhood’s collection days and where to drop off recyclables.</p>
+<a class="enlace" href="#">See my neighborhood's hours</a>
+</div>
+</section>
+<section aria-labelledby="t-ayuda" class="ayuda" id="ayuda">
+<div class="wrap">
+<div class="intro">
+<h2 class="sec-titulo" id="t-ayuda">Do you need help?</h2>
+<p>Write to us, call us, or stop by. We’ll respond through whichever channel is most convenient for you.</p>
+</div>
+<div>
+<div class="canales">
+<a class="canal" href="#"><svg aria-hidden="true"><use href="#i-wa"></use></svg><h3>WhatsApp</h3><p>Questions and complaints by message.</p></a>
+<a class="canal" href="tel:147"><svg aria-hidden="true"><use href="#i-tel"></use></svg><h3>Line 147</h3><p>Neighbor Services by phone.</p></a>
+<a class="canal" href="#"><svg aria-hidden="true"><use href="#i-pin"></use></svg><h3>Service centers</h3><p>Find the closest one to your home.</p></a>
+<a class="canal" href="#"><svg aria-hidden="true"><use href="#i-cal"></use></svg><h3>Online appointments</h3><p>Health, licenses, and in-person services.</p></a>
+</div>
+<form class="boletin" onsubmit="return false">
+<label for="mail">Get the latest every week</label>
+<input autocomplete="email" id="mail" placeholder="tu@correo.com" type="email"/>
+<button type="submit">Subscribe</button>
+<small>Neighborhood construction, courses, events, and benefits. You can unsubscribe whenever you want.</small>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="emerg">
+<div class="wrap">
+<h2>Helpful phone numbers</h2>
+<ul>
+<li><a href="tel:147"><b>147</b><small>Municipality</small></a></li>
+<li><a href="tel:911"><b>911</b><small>Police</small></a></li>
+<li><a href="tel:107"><b>107</b><small>Emergencies</small></a></li>
+<li><a href="tel:100"><b>100</b><small>Firefighters</small></a></li>
+<li><a href="tel:103"><b>103</b><small>Civil defense</small></a></li>
+</ul>
+</div>
+</div>
+<div class="pie">
+<div class="wrap">
+<div>
+<a aria-label="San Martín Municipality, home" class="logo" href="#"><svg aria-hidden="true"><use href="#i-arco"></use></svg><span>San Martín</span></a>
+<p>Municipality of San Martín<br/>Belgrano 3747, San Martín, Buenos Aires</p>
+</div>
+<div><h3>Management</h3><ul><li><a href="#">Services</a></li><li><a href="#">Payments and fees</a></li><li><a href="#">Vendors</a></li><li><a href="#">Official bulletin</a></li></ul></div>
+<div><h3>Government</h3><ul><li><a href="#">Institutional</a></li><li><a href="#">Transparency</a></li><li><a href="#">Strategic Public Works Plan</a></li><li><a href="#">Press</a></li></ul></div>
+<div><h3>Follow us</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li><li><a href="#">X</a></li></ul></div>
+</div>
+</div>
+<div class="legal">
+<div class="wrap">
+<span>© Municipalidad de San Martín 2026. Concept proposal, not official.</span>
+<span>Accessibility:<button aria-pressed="false" id="b-texto" type="button">Larger text</button><button aria-pressed="false" id="b-contraste" type="button">High contrast</button></span>
+</div>
+</div>
+</footer>
+<script>
+// sombra del header al hacer scroll
+const cab=document.getElementById('cab');
+addEventListener('scroll',()=>cab.classList.toggle('con-sombra',scrollY>10),{passive:true});
+
+// menú móvil
+const mb=document.querySelector('.menu'),nav=document.getElementById('nav');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('abierto');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
+
+// buscador
+const T=[['Licencia de conducir: renovar','Tránsito'],['Licencia de conducir: primera vez','Tránsito'],['Pagar tasas municipales (ALSMI)','Tasas'],['Boleta digital','Tasas'],['Plan de pagos para contribuyentes','Tasas'],['Tasa automotor','Tasas'],['Estacionamiento medido','Tránsito'],['Habilitación de comercios','Comercios'],['Obras particulares: presentar planos','Obras'],['Turno en centro de salud','Salud'],['Reclamo por alumbrado o bacheo','147'],['Retiro de residuos voluminosos','Ambiente'],['Cursos y talleres gratuitos','Empleo'],['Portal de Proveedores','Compras'],['Certificado de discapacidad','Discapacidad'],['Archivo de la Memoria','Derechos Humanos']];
+const q=document.getElementById('q'),sug=document.getElementById('sug');
+const n=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+q.addEventListener('input',()=>{const v=n(q.value.trim());
+  if(!v){sug.classList.remove('abierto');q.setAttribute('aria-expanded','false');return}
+  const r=T.filter(t=>n(t.join(' ')).includes(v)).slice(0,6);
+  sug.innerHTML=r.length?r.map(t=>`<li role="option"><a href="#">${t[0]}<small>${t[1]}</small></a></li>`).join(''):`<li><a href="#ayuda">No encontramos “${q.value.replace(/</g,'&lt;')}”. Escribinos y te ayudamos.<small>Ayuda</small></a></li>`;
+  sug.classList.add('abierto');q.setAttribute('aria-expanded','true')});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))sug.classList.remove('abierto')});
+q.addEventListener('keydown',e=>{if(e.key==='Escape')sug.classList.remove('abierto')});
+
+// programas por público
+const P=[
+ {n:'Infancias',img:'infancias',alt:'Niñas y niños jugando en una plaza',t:'Políticas para garantizar los derechos, el desarrollo integral y el buen vivir de las niñas, los niños y adolescentes de la ciudad.',d:'',l:'Ver programas de Infancias'},
+ {n:'Juventudes',img:'educacion',alt:'Estudiantes conversando en el patio de una escuela',t:'Propuestas participativas, deportivas, artísticas, formativas y comunitarias para adolescentes y jóvenes.',d:'Incluye Volvé a la escuela y la Expo Proyectá Futuro.',l:'Ver programas de Juventudes'},
+ {n:'Personas mayores',img:'atencion',alt:'Una empleada municipal atiende a una vecina mayor',t:'Promoción y protección de derechos, envejecimiento saludable y redes de cuidado en la comunidad.',d:'',l:'Ver programas para personas mayores'},
+ {n:'Personas con discapacidad',img:'discapacidad',alt:'Joven en silla de ruedas y un amigo en una rampa de una plaza',t:'Igualdad de oportunidades, accesibilidad y defensa de los derechos.',d:'Belgrano 3747, planta baja. Tel. <a href="tel:+541148300598">4830-0598</a>. <a href="mailto:discapacidad@sanmartin.gob.ar">discapacidad@sanmartin.gob.ar</a>',l:'Ver programas y certificados'},
+ {n:'Mujeres y diversidades',img:'mujeres',alt:'Mujeres de distintas edades en un taller comunitario',t:'Igualdad de derechos y oportunidades para todas las mujeres y las personas de la diversidad sexual, en cada etapa de la vida.',d:'',l:'Ver programas'},
+ {n:'PyMEs',img:'pymes',alt:'Taller metalúrgico familiar',t:'San Martín declaró la Emergencia para las Micro, Pequeñas y Medianas Empresas. Conocé los beneficios y planes de pago vigentes.',d:'',l:'Ver beneficios para PyMEs'}
+];
+P.forEach(p=>{const i=new Image();i.src='img/'+p.img+'.jpg'});
+const ul=document.querySelector('.publicos'),fi=document.getElementById('f-img'),ft=document.getElementById('f-txt'),fd=document.getElementById('f-dato'),fl=document.getElementById('f-link');
+ul.innerHTML=P.map((p,i)=>`<li><button role="tab" id="pb${i}" aria-controls="ficha" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><svg class="ast" aria-hidden="true"><use href="#i-ast"/></svg>${p.n}</button></li>`).join('');
+const bs=[...ul.querySelectorAll('button')];
+function elegir(i,foco){const p=P[i];
+  bs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+  document.getElementById('ficha').setAttribute('aria-labelledby','pb'+i);
+  fi.src='img/'+p.img+'.jpg';fi.alt=p.alt;ft.textContent=p.t;fd.innerHTML=p.d;fd.hidden=!p.d;fl.textContent=p.l;
+  if(foco)bs[i].focus()}
+bs.forEach((b,i)=>{b.addEventListener('click',()=>elegir(i));
+  b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)elegir(i)});
+  b.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();elegir((i+1)%bs.length,1)}if(k==='ArrowUp'||k==='ArrowLeft'){e.preventDefault();elegir((i+bs.length-1)%bs.length,1)}})});
+elegir(0);
+
+// accesibilidad
+const bt=document.getElementById('b-texto'),bc=document.getElementById('b-contraste');
+bt.addEventListener('click',()=>{const on=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',on);document.documentElement.style.fontSize=on?'118%':''});
+bc.addEventListener('click',()=>{const on=bc.getAttribute('aria-pressed')!=='true';bc.setAttribute('aria-pressed',on);document.documentElement.style.filter=on?'contrast(1.25)':''});
+</script>
+</body>
+</html>
