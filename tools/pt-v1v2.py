@@ -5,9 +5,9 @@ import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 D = json.loads((R / "tools/v1v2-pt.json").read_text(encoding="utf-8"))
-SUB = [("planta baja. Tel.", "térreo. Tel."), ("No encontramos “", "Não encontramos “"),
+SUB = [("planta baja. Tel.", "térreo. Tel."), ("No encontramos “", "Nêo encontramos “"),
        ("”. Escribinos y te ayudamos.<small>Ayuda</small>", "”. Escreva pra gente que ajudamos.<small>Ajuda</small>"),
-       ('No encontramos "', 'Não encontramos "'),
+       ('No encontramos "', 'Nêo encontramos "'),
        ('". Escribinos por WhatsApp y te ayudamos.<small>Ayuda</small>', '". Escreva pelo WhatsApp que ajudamos.<small>Ajuda</small>')]
 ATR = r'((?:alt|aria-label|placeholder|title|content)=")([^"]+)(")'
 for nome in ("proposta.html", "proposta-v1.html"):
