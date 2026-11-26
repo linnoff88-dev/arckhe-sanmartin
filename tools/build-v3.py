@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 V3 = RAIZ / "tools" / "v3"
-BASE = "https://inematds.github.io/sanmartin/"
+BASE = "https://linnoff88-dev.github.io/arckhe-/"
 ARQ = "proposta-v3.html"
 
 LANGS = {
@@ -36,7 +36,7 @@ def switcher(atual):
             href = ("../" if pasta_atual else "") + pasta + ARQ
             cor = "color:#e9e9ee"
         links.append(f'<a href="{href}" hreflang="{HREFLANG[cod]}" style="{ESTILO_A}{cor}">{cod.upper()}</a>')
-    return ('<div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;'
+    return ('<div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;'
             'gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);'
             'font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no">'
             + "".join(links) + "</div>")
