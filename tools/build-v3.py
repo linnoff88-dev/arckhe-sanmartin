@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 V3 = RAIZ / "tools" / "v3"
-BASE = "https://linnoff88-dev.github.io/arckhe-/"
+BASE = "https://linnoff88-dev.github.io/arckhe-sanmartin/arckhe-/"
 ARQ = "proposta-v3.html"
 
 LANGS = {
@@ -31,10 +31,10 @@ def switcher(atual):
     for cod, (_, pasta, _) in LANGS.items():
         if cod == atual:
             href = "./" + ARQ
-            cor = "color:#1a1206;background:#E2A23B"
+            cor = "color:#1a1206;background:#6C67BD"
         else:
             href = ("../" if pasta_atual else "") + pasta + ARQ
-            cor = "color:#e9e9ee"
+            cor = "color:#e8e6e0"
         links.append(f'<a href="{href}" hreflang="{HREFLANG[cod]}" style="{ESTILO_A}{cor}">{cod.upper()}</a>')
     return ('<div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;'
             'gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);'
