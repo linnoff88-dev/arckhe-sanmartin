@@ -243,7 +243,7 @@ footer{background:var(--tinta);color:rgba(255,255,255,.72);font-size:.96rem}
   .legal button{margin:8px 16px 0 0}
 }
 </style>
-<link href="https://linnoff88-dev.github.io/arckhe-sanmartin/arckhe-/proposta.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-sanmartin/arckhe-/en/proposta.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-sanmartin/arckhe-/es/proposta.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-sanmartin/proposta.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-sanmartin/en/proposta.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-sanmartin/es/proposta.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../proposta.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../en/proposta.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="./proposta.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
@@ -281,7 +281,7 @@ footer{background:var(--tinta);color:rgba(255,255,255,.72);font-size:.96rem}
 </header>
 <main id="contenido">
 <section aria-labelledby="h1" class="hero">
-<img alt="" height="1012" src="../img/hero.jpg" width="1800"/>
+<img alt="" height="1012" src="../https://linnoff88-dev.github.io/arckhe-sanmartin/es/hero.jpg" width="1800"/>
 <div class="wrap">
 <h1 id="h1">¿Qué necesitas hacer hoy?</h1>
 <p class="hero-sub">Trámites, pagos, turnos y reclamos del Municipio, en un solo lugar.</p>
@@ -324,7 +324,7 @@ footer{background:var(--tinta);color:rgba(255,255,255,.72);font-size:.96rem}
 <div class="vos-grid">
 <ul aria-label="Programas por público" aria-orientation="vertical" class="publicos" role="tablist"></ul>
 <div aria-live="polite" class="ficha" id="ficha" role="tabpanel">
-<img alt="" id="f-img" src="../img/infancias.jpg"/>
+<img alt="" id="f-img" src="../https://linnoff88-dev.github.io/arckhe-sanmartin/es/infancias.jpg"/>
 <p id="f-txt"></p>
 <p class="dato" id="f-dato"></p>
 <a class="enlace" href="#" id="f-link"></a>
@@ -341,7 +341,7 @@ footer{background:var(--tinta);color:rgba(255,255,255,.72);font-size:.96rem}
 </div>
 <div class="not-grid">
 <article class="destacada"><a href="#">
-<img alt="Dueña de un taller metalúrgico trabajando en un torno junto a un joven" src="../img/pymes.jpg"/>
+<img alt="Dueña de un taller metalúrgico trabajando en un torno junto a un joven" src="../https://linnoff88-dev.github.io/arckhe-sanmartin/es/pymes.jpg"/>
 <span class="cat">PyMEs</span>
 <h3>San Martín declara la Emergencia para las Micro, Pequeñas y Medianas Empresas</h3>
 </a></article>
@@ -354,7 +354,7 @@ footer{background:var(--tinta);color:rgba(255,255,255,.72);font-size:.96rem}
 </div>
 </section>
 <section aria-labelledby="t-camp" class="campana">
-<img alt="Cuadrilla municipal plantando flores en una calle empedrada" src="../img/obras.jpg"/>
+<img alt="Cuadrilla municipal plantando flores en una calle empedrada" src="../https://linnoff88-dev.github.io/arckhe-sanmartin/es/obras.jpg"/>
 <div class="camp-txt">
 <h2 id="t-camp"><span class="l1">Más comunidad<svg aria-hidden="true"><use href="#i-ast"></use></svg></span><span>menos basura</span></h2>
 <p>Mantener la ciudad limpia es un compromiso de todos. Consultá los días de recolección de tu barrio y dónde llevar lo reciclable.</p>
@@ -445,14 +445,14 @@ const P=[
  {n:'Mujeres y diversidades',img:'mujeres',alt:'Mujeres de distintas edades en un taller comunitario',t:'Igualdad de derechos y oportunidades para todas las mujeres y las personas de la diversidad sexual, en cada etapa de la vida.',d:'',l:'Ver programas'},
  {n:'PyMEs',img:'pymes',alt:'Taller metalúrgico familiar',t:'San Martín declaró la Emergencia para las Micro, Pequeñas y Medianas Empresas. Conocé los beneficios y planes de pago vigentes.',d:'',l:'Ver beneficios para PyMEs'}
 ];
-P.forEach(p=>{const i=new Image();i.src='img/'+p.img+'.jpg'});
+P.forEach(p=>{const i=new Image();i.src='https://linnoff88-dev.github.io/arckhe-sanmartin/es/'+p.img+'.jpg'});
 const ul=document.querySelector('.publicos'),fi=document.getElementById('f-img'),ft=document.getElementById('f-txt'),fd=document.getElementById('f-dato'),fl=document.getElementById('f-link');
 ul.innerHTML=P.map((p,i)=>`<li><button role="tab" id="pb${i}" aria-controls="ficha" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><svg class="ast" aria-hidden="true"><use href="#i-ast"/></svg>${p.n}</button></li>`).join('');
 const bs=[...ul.querySelectorAll('button')];
 function elegir(i,foco){const p=P[i];
   bs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
   document.getElementById('ficha').setAttribute('aria-labelledby','pb'+i);
-  fi.src='img/'+p.img+'.jpg';fi.alt=p.alt;ft.textContent=p.t;fd.innerHTML=p.d;fd.hidden=!p.d;fl.textContent=p.l;
+  fi.src='https://linnoff88-dev.github.io/arckhe-sanmartin/es/'+p.img+'.jpg';fi.alt=p.alt;ft.textContent=p.t;fd.innerHTML=p.d;fd.hidden=!p.d;fl.textContent=p.l;
   if(foco)bs[i].focus()}
 bs.forEach((b,i)=>{b.addEventListener('click',()=>elegir(i));
   b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)elegir(i)});
